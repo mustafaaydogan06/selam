@@ -30,5 +30,15 @@ Kullanıcı ceza avukatıdır (sanık müdafii). Ceza dilekçeleri (istinaf, tem
   - "... mahkumiyet kararları yönünden ... nezdinde istinaf (temyiz) yoluna başvurmakla, kararın kaldırılmasına (bozulmasına), Müvekkilin ... Beraatine karar verilmesini arz ve talep ederiz. GG/AA/YYYY"
 - Dil resmî ama sade; birinci çoğul şahıs ("talep ederiz", "itirazlarımız").
 
+## Tüm dilekçeler için biçim tercihleri
+- **Dosya numarası sağa yaslanır** (örn. `2025/341 E.` satırı sağ hizalı).
+- Önemli kısımlar **kalın** ve/veya **altı çizili** yazılarak vurgulanır; ama ölçülü: paragraf başına en fazla bir iki kısa ifade (kilit tanık beyanı, kilit tarih/tutar, davalının kendi aleyhine olan kabulü gibi). Tüm cümleyi veya paragrafı vurgulamak yasak; az olduğunda hâkimin dikkatini çeker, çok olursa okunmaz.
+- UDF ve Word çıktısı repodaki `tools/udf_build.py` ile üretilir (kullanım ve işaretleme dili dosyanın başında).
+
+## Hukuk (iş) dilekçeleri
+- Kullanıcının hukuk dilekçesi düzeni: ortalı mahkeme başlığı; sekmeli künye (DAVACI/VEKİLİ/DAVALI/VEKİLİ, adres satırları altında); `KONU`, `AÇIKLAMALAR` (otomatik numaralı paragraflar), `NETİCE VE TALEP` (numaralı talepler); ortalı imza bloğu "Davacı Vekili / Av. Ayça ÇİÇEK / (e- imzalıdır)"; gerekirse `EKLER`.
+- Cevap, beyan ve bilirkişi raporuna beyan dilekçelerine `HUKUKİ SEBEPLER` ve `DELİLLER` bölümleri tekrar eklenmez.
+- Karşı tarafın dilekçesine verilen cevap, onun ileri sürdüğü her savunmayı ayrı paragrafta karşılar; karşı tarafın kendi tanık beyanları ve belgelerindeki çelişkiler öne çıkarılır.
+
 ## Gizlilik
 - Kullanıcının yüklediği evraklar (kararlar, dilekçeler) ve bunlardan üretilen dilekçeler müvekkil bilgisi içerir: repoya commit edilmez, GitHub'a gönderilmez. İş bitince yüklenen evrak silinir.
