@@ -12,6 +12,7 @@ Kaynak dosyada her satır bir paragraftır ve satır başındaki etiket türün�
     #LS ...         künye satırı, altında boşluk
     #A metin        künye altındaki adres satırı (#AS: altında boşluk)
     #I metin        künyede girintili devam satırı (2- Ad SOYAD gibi)
+    #P metin        numarasız, ilk satırı girintili paragraf (ceza dilekçelerinin akıcı üslubu)
     #N metin        AÇIKLAMALAR altındaki otomatik numaralı paragraf
     #D metin        madde işaretli liste (#DS: listenin son maddesi)
     #T metin        NETİCE VE TALEP altındaki numaralı talep (#TB: son talep, kalın)
@@ -34,6 +35,7 @@ BUL = ' Bulleted="true" BulletType="BULLET_TYPE_ELLIPSE" ListLevel="1" ListId="2
 PATTR = {
     'E': '', 'S': '', 'C': ' Alignment="1"', 'R': ' Alignment="2"' + SB,
     'L': '', 'LS': SB, 'A': '', 'AS': SB, 'I': ' LeftIndent="106.3125"',
+    'P': ' Alignment="3" FirstLineIndent="35.4375" SpaceBelow="4.0"',
     'N': NUM.format(3) + SB, 'D': BUL, 'DS': BUL + SB,
     'T': NUM.format(1), 'TB': NUM.format(1),
     'SIG1': ' LeftIndent="0.0"', 'SIG': ' Alignment="1"', 'K': ' Alignment="3"',
@@ -122,6 +124,9 @@ def write_docx(items, path):
             pf.left_indent, pf.first_line_indent = Cm(0.9), Cm(-0.4)
         elif kind == 'I':
             pf.left_indent = Cm(3.75)
+        elif kind == 'P':
+            pf.first_line_indent = Cm(1.25)
+            pf.space_after = Pt(3)
         for s, b, u in runs:
             if s:
                 r = p.add_run(s)
@@ -130,7 +135,7 @@ def write_docx(items, path):
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         elif kind == 'R':
             p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        elif kind in ('N', 'T', 'TB', 'K', 'KN'):
+        elif kind in ('P', 'N', 'T', 'TB', 'K', 'KN'):
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     d.save(path)
 
