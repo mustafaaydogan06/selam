@@ -33,6 +33,7 @@ Kullanıcı ceza avukatıdır (sanık müdafii). Ceza dilekçeleri (istinaf, tem
 ## Tüm dilekçeler için biçim tercihleri
 - **Dosya numarası sağa yaslanır** (örn. `2025/341 E.` satırı sağ hizalı).
 - Önemli kısımlar **kalın** ve/veya **altı çizili** yazılarak vurgulanır; ama ölçülü: paragraf başına en fazla bir iki kısa ifade (kilit tanık beyanı, kilit tarih/tutar, davalının kendi aleyhine olan kabulü gibi). Tüm cümleyi veya paragrafı vurgulamak yasak; az olduğunda hâkimin dikkatini çeker, çok olursa okunmaz.
+- Kullanıcı numaralı paragraf istediğinde (ceza dilekçelerinde de) açıklamalar ara başlıklar (A., B., C. …) altında numaralı paragraflarla yazılır; **numaralandırma her başlıkta 1'den yeniden başlar** (`#K` başlık + `#N` paragraf).
 - UDF ve Word çıktısı repodaki `tools/udf_build.py` ile üretilir (kullanım ve işaretleme dili dosyanın başında).
 
 ## Hukuk (iş) dilekçeleri

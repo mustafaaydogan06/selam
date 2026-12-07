@@ -14,10 +14,11 @@ Kaynak dosyada her satır bir paragraftır ve satır başındaki etiket türün�
     #I metin        künyede girintili devam satırı (2- Ad SOYAD gibi)
     #P metin        numarasız, ilk satırı girintili paragraf (ceza dilekçelerinin akıcı üslubu)
     #N metin        AÇIKLAMALAR altındaki otomatik numaralı paragraf
+                    (her #K başlığından sonra numaralandırma 1'den yeniden başlar)
     #D metin        madde işaretli liste (#DS: listenin son maddesi)
     #T metin        NETİCE VE TALEP altındaki numaralı talep (#TB: son talep, kalın)
     #SIG1 / #SIG    imza bloğu (ilk satır / ortalı satırlar)
-    #K metin        EKLER başlığı;  #KN metin  numaralı ek
+    #K metin        kalın başlık (AÇIKLAMALAR, ara başlıklar, EKLER);  #KN metin  numaralı ek
 Satır içi vurgu (ölçülü kullanılmalı):
     **kalın**   __altı çizili__   **__kalın ve altı çizili__**
 """
@@ -74,15 +75,18 @@ def parse(lines):
 
 
 def write_udf(items, path):
-    body, paras = '', []
+    body, paras, sec = '', [], 0
     for kind, runs in items:
+        if kind == 'K':
+            sec += 1
+        pattr = NUM.format(10 + sec) + SB if kind == 'N' else PATTR[kind]
         runs = [r for r in runs if r[0]] + [('\n', False, False)]
         xml = ''
         for s, b, u in runs:
             attrs = (' bold="true"' if b else '') + (' underline="true"' if u else '')
             xml += f'<content{attrs} startOffset="{len(body)}" length="{len(s)}" />'
             body += s
-        paras.append(f'<paragraph{PATTR[kind]}>{xml}</paragraph>')
+        paras.append(f'<paragraph{pattr}>{xml}</paragraph>')
     assert ']]>' not in body
     doc = ('<?xml version="1.0" encoding="UTF-8" ?> \n\n<template format_id="1.8" >\n'
            f'<content><![CDATA[{body}]]></content>'
@@ -108,6 +112,8 @@ def write_docx(items, path):
         setattr(d.sections[0], m, Cm(1.5))
     cnt = {'N': 0, 'T': 0, 'KN': 0}
     for kind, runs in items:
+        if kind == 'K':
+            cnt['N'] = 0
         p = d.add_paragraph()
         pf = p.paragraph_format
         pf.space_before = Pt(0)
