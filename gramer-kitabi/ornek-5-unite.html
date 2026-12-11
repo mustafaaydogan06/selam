@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İngilizce Gramer Atölyesi — Temel Seviye — Örnek 5 Ünite</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  :root { --ana:#1f5f73; --acik:#e7f1f4; --vurgu:#e0a526; --hata:#b23a3a; --dogru:#2f7d4a; --metin:#1d2327; --gri:#5b6670; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, "DejaVu Sans", sans-serif; color: var(--metin); font-size: 10.6pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { font-family: "Inter Display", Inter, sans-serif; margin: 0; }
+  .sayfa { page-break-after: always; }
+  .sayfa:last-child { page-break-after: auto; }
+
+  /* Kapak */
+  .kapak { height: 258mm; display: flex; flex-direction: column; justify-content: space-between;
+           background: var(--ana); color: #fff; padding: 22mm 18mm; border-radius: 4mm; }
+  .kapak .ust { font-size: 11pt; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+  .kapak h1 { font-size: 40pt; line-height: 1.08; font-weight: 800; margin-top: 30mm; }
+  .kapak .alt-baslik { font-size: 14pt; margin-top: 6mm; opacity: .92; max-width: 140mm; }
+  .kapak .rozet { display: inline-block; background: var(--vurgu); color: #2a1f00; font-weight: 700;
+                  padding: 2mm 5mm; border-radius: 10mm; font-size: 11pt; margin-top: 10mm; }
+  .kapak .icerik-listesi { font-size: 11pt; line-height: 1.9; border-top: 1px solid rgba(255,255,255,.35); padding-top: 6mm; }
+  .kapak .icerik-listesi b { color: var(--vurgu); display: inline-block; width: 18mm; }
+  .kapak .imza { font-size: 9pt; opacity: .75; margin-top: 6mm; }
+
+  /* Kullanım sayfası */
+  .bilgi h2 { font-size: 20pt; color: var(--ana); margin-bottom: 4mm; }
+  .bilgi ol { padding-left: 6mm; } .bilgi li { margin-bottom: 2mm; }
+
+  /* Ünite başlığı */
+  .unite-bas { display: flex; align-items: stretch; gap: 5mm; margin-bottom: 5mm; }
+  .unite-no { background: var(--ana); color: #fff; font-weight: 800; font-size: 22pt; width: 20mm;
+              display: flex; align-items: center; justify-content: center; border-radius: 2.5mm; }
+  .unite-bas h2 { font-size: 21pt; color: var(--ana); line-height: 1.15; }
+  .unite-bas .hedef { color: var(--gri); font-size: 10pt; margin-top: 1mm; }
+  .bolum { margin-bottom: 4.5mm; break-inside: avoid; }
+  .bolum h3 { font-size: 12pt; color: var(--ana); margin-bottom: 1.5mm; }
+  .bolum h3 .harf { display: inline-block; background: var(--acik); color: var(--ana); width: 7mm; text-align: center;
+                    border-radius: 1.5mm; margin-right: 2mm; }
+  .bolum p { margin: 0 0 1.5mm 0; }
+  table.tablo { border-collapse: collapse; width: 100%; margin: 1.5mm 0 2mm; font-size: 10pt; }
+  table.tablo th { background: var(--acik); color: var(--ana); text-align: left; padding: 1.4mm 2.5mm; font-weight: 700; }
+  table.tablo td { border-bottom: 1px solid #d8e2e6; padding: 1.3mm 2.5mm; vertical-align: top; }
+  .ornek { background: #f7f9fa; border-left: 3px solid var(--ana); padding: 1.8mm 3.5mm; margin: 1.5mm 0; }
+  .ornek i { color: var(--gri); font-style: normal; font-size: 9.5pt; }
+  .dikkat { border: 1.5px solid var(--vurgu); background: #fff8e6; border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .dikkat b.bas { color: #8a5b00; display: block; margin-bottom: 1mm; }
+  .yanlis { color: var(--hata); } .yanlis::before { content: "✗ "; font-weight: 700; }
+  .dogru  { color: var(--dogru); } .dogru::before  { content: "✓ "; font-weight: 700; }
+  .iki-sutun { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+
+  /* Alıştırmalar */
+  .alistirma-bas { background: var(--ana); color: #fff; padding: 2.5mm 4mm; border-radius: 2mm; margin-bottom: 4mm;
+                   font-weight: 700; font-size: 12pt; }
+  .alistirma { margin-bottom: 5mm; break-inside: avoid; }
+  .alistirma .yonerge { font-weight: 700; margin-bottom: 1.5mm; }
+  .alistirma .yonerge span { color: #fff; background: var(--vurgu); color:#2a1f00; padding: .3mm 2mm; border-radius: 1.5mm; margin-right: 2mm; }
+  .alistirma ol { margin: 0; padding-left: 7mm; } .alistirma li { margin-bottom: 1.6mm; }
+  .bos { display: inline-block; min-width: 26mm; border-bottom: 1px solid #7b868f; height: 1em; vertical-align: -1px; }
+  .bos.uzun { min-width: 70mm; } .bos.cok { min-width: 120mm; }
+  .orn { color: var(--gri); } .orn u { color: var(--ana); text-decoration: none; border-bottom: 1px solid var(--ana); font-weight: 600; }
+  .izgara { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 8mm; }
+  .izgara4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 4mm; row-gap: 2mm; }
+  .secim { font-style: italic; }
+
+  /* Cevap anahtarı */
+  .cevap h2 { font-size: 20pt; color: var(--ana); margin-bottom: 4mm; }
+  .cevap h3 { font-size: 11.5pt; color: var(--ana); margin: 3.5mm 0 1mm; border-bottom: 1px solid #d8e2e6; padding-bottom: .5mm; }
+  .cevap p { margin: 0 0 1mm 0; font-size: 9.8pt; }
+  .cevap .sutunlar { columns: 2; column-gap: 8mm; }
+  .cevap .blok { break-inside: avoid; }
+  .altbilgi { color: var(--gri); font-size: 8.5pt; text-align: center; margin-top: 5mm; }
+</style>
+</head>
+<body>
+
+<!-- KAPAK -->
+<section class="sayfa">
+  <div class="kapak">
+    <div>
+      <div class="ust">Konu anlatımı · Alıştırma · Cevap anahtarı</div>
+      <h1>İngilizce<br>Gramer Atölyesi</h1>
+      <div class="alt-baslik">Türkçe açıklamalı, kendi kendine çalışma kitabı. Başlangıç ve temel seviye (A1–A2)</div>
+      <div class="rozet">Örnek bölüm · 5 ünite</div>
+    </div>
+    <div>
+      <div class="icerik-listesi">
+        <div><b>Ünite 1</b>am / is / are: “olmak” fiili</div>
+        <div><b>Ünite 2</b>Present Simple: I work / she works</div>
+        <div><b>Ünite 3</b>Present Continuous: I am working</div>
+        <div><b>Ünite 4</b>a / an ve çoğul isimler</div>
+        <div><b>Ünite 5</b>Past Simple: was / were, worked / went</div>
+        <div><b>Ek</b>Cevap anahtarı</div>
+      </div>
+      <div class="imza">Bu kitapçıktaki anlatımlar, örnekler ve alıştırmalar özgün olarak hazırlanmıştır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- KULLANIM -->
+<section class="sayfa bilgi">
+  <h2>Bu kitapçık nasıl kullanılır?</h2>
+  <p>Her ünite iki sayfadan oluşur:</p>
+  <ol>
+    <li><b>Konu sayfası:</b> Kuralı kısa ve Türkçe açıklar. Tablolar ve örnek cümleler içerir. Turuncu çerçeveli <b>“Dikkat!”</b> kutuları, Türkçe konuşanların en sık yaptığı hataları gösterir.</li>
+    <li><b>Alıştırma sayfası:</b> Kolaydan zora sıralanmış 4–5 alıştırma vardır. Her alıştırmanın ilk maddesi gri renkte çözülmüş bir örnektir.</li>
+  </ol>
+  <p>Önerilen çalışma yöntemi:</p>
+  <ol>
+    <li>Konu sayfasını oku ve örnek cümleleri yüksek sesle tekrar et.</li>
+    <li>Alıştırmaları kitaba bakmadan çöz. Takıldığın yerde konu sayfasına dön.</li>
+    <li>Cevaplarını kitapçığın sonundaki <b>cevap anahtarı</b> ile kontrol et.</li>
+    <li>Yanlış yaptığın cümleleri bir deftere doğru hâliyle yaz. Birkaç gün sonra o cümlelere tekrar bak.</li>
+  </ol>
+  <div class="dikkat"><b class="bas">İpucu</b>Günde tek ünite yeter. Az ama düzenli çalışmak, bir günde beş ünite bitirmekten çok daha kalıcıdır.</div>
+  <h2 style="margin-top:8mm">Kısaltmalar ve işaretler</h2>
+  <table class="tablo">
+    <tr><th style="width:30mm">İşaret</th><th>Anlamı</th></tr>
+    <tr><td><span class="dogru">doğru</span></td><td>Doğru kullanım</td></tr>
+    <tr><td><span class="yanlis">yanlış</span></td><td>Yanlış kullanım. Bu şekilde söylenmez.</td></tr>
+    <tr><td>( + ) ( – ) ( ? )</td><td>Olumlu cümle · olumsuz cümle · soru cümlesi</td></tr>
+    <tr><td>Am. / İng.</td><td>Amerikan İngilizcesi / İngiliz İngilizcesi</td></tr>
+  </table>
+</section>
+
+<!-- ======================= ÜNİTE 1 ======================= -->
+<section class="sayfa">
+  <div class="unite-bas"><div class="unite-no">1</div><div><h2>am / is / are: “olmak” fiili</h2>
+    <div class="hedef">Bu ünitede: kim olduğunu, nerede olduğunu ve nasıl olduğunu söylemek</div></div></div>
+
+  <div class="bolum"><h3><span class="harf">A</span>Olumlu ( + )</h3>
+    <p>Türkçede “olmak” anlamı çoğu zaman bir ekle verilir: <i>öğrenci<b>yim</b>, yorgun<b>uz</b></i>. İngilizcede ise bu anlam için ayrı bir kelime <b>mutlaka</b> kullanılır: <b>am / is / are</b>.</p>
+    <table class="tablo">
+      <tr><th>Özne</th><th>Uzun biçim</th><th>Kısa biçim</th><th>Örnek</th></tr>
+      <tr><td>I</td><td>am</td><td>I'm</td><td>I'm a student. (Öğrenciyim.)</td></tr>
+      <tr><td>he / she / it</td><td>is</td><td>he's / she's / it's</td><td>She's at work. (O işte.)</td></tr>
+      <tr><td>we / you / they</td><td>are</td><td>we're / you're / they're</td><td>We're tired. (Yorgunuz.)</td></tr>
+    </table>
+  </div>
+
+  <div class="iki-sutun">
+    <div class="bolum"><h3><span class="harf">B</span>Olumsuz ( – )</h3>
+      <table class="tablo">
+        <tr><th>Uzun</th><th>Kısa</th></tr>
+        <tr><td>I am not</td><td>I'm not</td></tr>
+        <tr><td>he/she/it is not</td><td>isn't &nbsp;/&nbsp; she's not</td></tr>
+        <tr><td>we/you/they are not</td><td>aren't &nbsp;/&nbsp; we're not</td></tr>
+      </table>
+      <div class="ornek">The café isn't open yet.<br><i>Kafe henüz açık değil.</i></div>
+    </div>
+    <div class="bolum"><h3><span class="harf">C</span>Soru ( ? ) ve kısa cevap</h3>
+      <p>Soru sorarken <b>am/is/are</b> öznenin <b>önüne</b> geçer.</p>
+      <div class="ornek">Is Mehmet at home? — Yes, he <b>is</b>. / No, he <b>isn't</b>.<br>
+        Are you cold? — Yes, I <b>am</b>. / No, I'm <b>not</b>.</div>
+      <p style="font-size:9.6pt">Olumlu kısa cevapta kısaltma <b>yapılmaz</b>: <span class="dogru">Yes, I am.</span> <span class="yanlis">Yes, I'm.</span></p>
+    </div>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">D</span>Ne zaman kullanılır?</h3>
+    <table class="tablo">
+      <tr><th style="width:45mm">Anlatılan şey</th><th>Örnek</th></tr>
+      <tr><td>Kimlik, meslek, milliyet</td><td>My name is Elif. · He's a pilot. · They're from Trabzon.</td></tr>
+      <tr><td>Yer</td><td>The keys are on the table. · I'm in the garden.</td></tr>
+      <tr><td>Durum, his, özellik</td><td>It's cold today. · The soup is delicious. · I'm 19 (years old).</td></tr>
+    </table>
+  </div>
+
+  <div class="dikkat"><b class="bas">Dikkat! Sık yapılan hatalar</b>
+    <span class="yanlis">She very happy.</span> &nbsp;→&nbsp; <span class="dogru">She <b>is</b> very happy.</span> (Fiil atlanmaz.)<br>
+    <span class="yanlis">Weather cold.</span> &nbsp;→&nbsp; <span class="dogru"><b>It's</b> cold.</span> (Hava durumu <b>it</b> ile anlatılır.)<br>
+    <span class="yanlis">I am agree.</span> &nbsp;→&nbsp; <span class="dogru">I agree.</span> (<i>agree</i> zaten bir fiildir, yanına <i>am</i> gelmez.)<br>
+    <span class="yanlis">I have 20 years.</span> &nbsp;→&nbsp; <span class="dogru">I <b>am</b> 20.</span> (Yaş <b>be</b> ile söylenir.)
+  </div>
+</section>
+
+<section class="sayfa">
+  <div class="alistirma-bas">Ünite 1 · Alıştırmalar</div>
+
+  <div class="alistirma"><div class="yonerge"><span>1.1</span>Kısa biçimi yaz.</div>
+    <div class="izgara">
+      <ol>
+        <li class="orn">I am → <u>I'm</u></li>
+        <li>she is → <span class="bos"></span></li>
+        <li>they are → <span class="bos"></span></li>
+      </ol>
+      <ol start="4">
+        <li>it is not → <span class="bos"></span></li>
+        <li>we are not → <span class="bos"></span></li>
+        <li>he is not → <span class="bos"></span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>1.2</span>am, is veya are ile tamamla.</div>
+    <div class="izgara">
+      <ol>
+        <li class="orn">My brother <u>is</u> a nurse.</li>
+        <li>The windows <span class="bos"></span> open.</li>
+        <li>I <span class="bos"></span> hungry.</li>
+      </ol>
+      <ol start="4">
+        <li>Ankara <span class="bos"></span> the capital of Türkiye.</li>
+        <li>Selin and Emre <span class="bos"></span> at the cinema.</li>
+        <li>This tea <span class="bos"></span> too hot.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>1.3</span>Cümleleri olumsuz yap.</div>
+    <ol>
+      <li class="orn">I'm cold. → <u>I'm not cold.</u></li>
+      <li>The shop is open. → <span class="bos uzun"></span></li>
+      <li>We are late. → <span class="bos uzun"></span></li>
+      <li>You're right. → <span class="bos uzun"></span></li>
+      <li>My keys are in my bag. → <span class="bos uzun"></span></li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>1.4</span>Parantezdeki kelimelerle soru yaz ve kısa cevap ver.</div>
+    <ol>
+      <li class="orn">(you / tired?) — Yes &nbsp;→&nbsp; <u>Are you tired?</u> — <u>Yes, I am.</u></li>
+      <li>(your sister / a teacher?) — No &nbsp;→&nbsp; <span class="bos uzun"></span> — <span class="bos"></span></li>
+      <li>(the museum / open today?) — Yes &nbsp;→&nbsp; <span class="bos uzun"></span> — <span class="bos"></span></li>
+      <li>(they / from İzmir?) — No &nbsp;→&nbsp; <span class="bos uzun"></span> — <span class="bos"></span></li>
+      <li>(I / late?) — No &nbsp;→&nbsp; <span class="bos uzun"></span> — <span class="bos"></span></li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>1.5</span>Her cümlede bir hata var. Cümleyi doğru yaz.</div>
+    <ol>
+      <li class="orn">Murat a doctor. → <u>Murat is a doctor.</u></li>
+      <li>She very happy today. → <span class="bos uzun"></span></li>
+      <li>Are you from Bursa? — Yes, I'm. → <span class="bos uzun"></span></li>
+      <li>My parents is at home. → <span class="bos uzun"></span></li>
+      <li>I am agree with you. → <span class="bos uzun"></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= ÜNİTE 2 ======================= -->
+<section class="sayfa">
+  <div class="unite-bas"><div class="unite-no">2</div><div><h2>Present Simple: I work / she works</h2>
+    <div class="hedef">Bu ünitede: alışkanlıklar, rutinler ve genel gerçekler</div></div></div>
+
+  <div class="bolum"><h3><span class="harf">A</span>Ne zaman kullanılır?</h3>
+    <p>Düzenli olarak tekrar eden işler, alışkanlıklar ve her zaman doğru olan bilgiler için kullanılır. Türkçede çoğunlukla geniş zamanla karşılanır (<i>çalışırım</i>). Ancak günlük konuşmada <i>-iyor</i> ile de çevrilebilir:</p>
+    <div class="ornek">I go to the gym three times a week. <i>Haftada üç kez spor salonuna gidiyorum.</i><br>
+      The sun rises in the east. <i>Güneş doğudan doğar.</i></div>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">B</span>he / she / it ile fiile <b>-s</b> eklenir</h3>
+    <table class="tablo">
+      <tr><th style="width:62mm">Kural</th><th>Örnekler</th></tr>
+      <tr><td>Çoğu fiil: <b>+s</b></td><td>work → works · read → reads · sleep → sleeps</td></tr>
+      <tr><td>-s, -sh, -ch, -x, -o ile bitenler: <b>+es</b></td><td>miss → misses · wash → washes · watch → watches · fix → fixes · go → goes · do → does</td></tr>
+      <tr><td>ünsüz + y: <b>y → ies</b></td><td>study → studies · carry → carries</td></tr>
+      <tr><td>ünlü + y: <b>+s</b></td><td>play → plays · enjoy → enjoys</td></tr>
+      <tr><td>Düzensiz</td><td>have → <b>has</b></td></tr>
+    </table>
+  </div>
+
+  <div class="iki-sutun">
+    <div class="bolum"><h3><span class="harf">C</span>Olumsuz: don't / doesn't</h3>
+      <table class="tablo">
+        <tr><td>I / we / you / they</td><td><b>don't</b> + fiil</td></tr>
+        <tr><td>he / she / it</td><td><b>doesn't</b> + fiil</td></tr>
+      </table>
+      <div class="ornek">Zeynep doesn't eat meat.<br><i>Zeynep et yemez.</i></div>
+    </div>
+    <div class="bolum"><h3><span class="harf">D</span>Soru: Do / Does</h3>
+      <div class="ornek">Do you speak English? — Yes, I do.<br>
+        Does he live here? — No, he doesn't.<br>
+        Where do they work? · What time does it start?</div>
+    </div>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">E</span>Sıklık zarfları</h3>
+    <p><b>always</b> (her zaman) · <b>usually</b> (genellikle) · <b>often</b> (sık sık) · <b>sometimes</b> (bazen) · <b>never</b> (asla, hiç)</p>
+    <p>Bu zarflar normal fiilin <b>önüne</b>, <b>am/is/are</b>'nin ise <b>arkasına</b> gelir:</p>
+    <div class="ornek">I <b>often</b> cook at home. &nbsp;·&nbsp; She is <b>always</b> on time.</div>
+  </div>
+
+  <div class="dikkat"><b class="bas">Dikkat! Sık yapılan hatalar</b>
+    <span class="yanlis">He work in a hospital.</span> &nbsp;→&nbsp; <span class="dogru">He work<b>s</b> in a hospital.</span><br>
+    <span class="yanlis">She doesn't works.</span> &nbsp;→&nbsp; <span class="dogru">She doesn't <b>work</b>.</span> (-s, <i>does</i>'a geçer. Fiil yalın kalır.)<br>
+    <span class="yanlis">Does she likes tea?</span> &nbsp;→&nbsp; <span class="dogru">Does she <b>like</b> tea?</span>
+  </div>
+</section>
+
+<section class="sayfa">
+  <div class="alistirma-bas">Ünite 2 · Alıştırmalar</div>
+
+  <div class="alistirma"><div class="yonerge"><span>2.1</span>Fiillerin he / she / it biçimini yaz.</div>
+    <div class="izgara4">
+      <div class="orn">read → <u>reads</u></div>
+      <div>watch → <span class="bos" style="min-width:18mm"></span></div>
+      <div>try → <span class="bos" style="min-width:18mm"></span></div>
+      <div>go → <span class="bos" style="min-width:18mm"></span></div>
+      <div>play → <span class="bos" style="min-width:18mm"></span></div>
+      <div>fix → <span class="bos" style="min-width:18mm"></span></div>
+      <div>have → <span class="bos" style="min-width:18mm"></span></div>
+      <div>wash → <span class="bos" style="min-width:18mm"></span></div>
+    </div>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>2.2</span>Parantezdeki fiili doğru biçimde yaz.</div>
+    <ol>
+      <li class="orn">My father <u>drinks</u> (drink) coffee every morning.</li>
+      <li>Cats <span class="bos"></span> (sleep) a lot.</li>
+      <li>Deniz <span class="bos"></span> (teach) maths at a high school.</li>
+      <li>The bank <span class="bos"></span> (close) at five o'clock.</li>
+      <li>We <span class="bos"></span> (live) near the sea.</li>
+      <li>My grandmother <span class="bos"></span> (watch) the news every evening.</li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>2.3</span>Cümleleri olumsuz yap.</div>
+    <ol>
+      <li class="orn">I eat meat. → <u>I don't eat meat.</u></li>
+      <li>Kerem plays the guitar. → <span class="bos uzun"></span></li>
+      <li>They speak German. → <span class="bos uzun"></span></li>
+      <li>The bus stops here. → <span class="bos uzun"></span></li>
+      <li>My phone works. → <span class="bos uzun"></span></li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>2.4</span>Parantezdeki kelimelerle soru yaz.</div>
+    <ol>
+      <li class="orn">(you / like / football?) → <u>Do you like football?</u></li>
+      <li>(your brother / work / in a bank?) → <span class="bos uzun"></span></li>
+      <li>(what time / the film / start?) → <span class="bos uzun"></span></li>
+      <li>(where / your friends / live?) → <span class="bos uzun"></span></li>
+      <li>(how often / Ayşe / go swimming?) → <span class="bos uzun"></span></li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>2.5</span>Parantezdeki zarfı doğru yere koyarak cümleyi yeniden yaz.</div>
+    <ol>
+      <li class="orn">I drink tea in the morning. (always) → <u>I always drink tea in the morning.</u></li>
+      <li>She is late. (never) → <span class="bos uzun"></span></li>
+      <li>We go to the cinema. (sometimes) → <span class="bos uzun"></span></li>
+      <li>Tom is tired after work. (usually) → <span class="bos uzun"></span></li>
+      <li>They eat fish. (often) → <span class="bos uzun"></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= ÜNİTE 3 ======================= -->
+<section class="sayfa">
+  <div class="unite-bas"><div class="unite-no">3</div><div><h2>Present Continuous: I am working</h2>
+    <div class="hedef">Bu ünitede: şu anda olan ve geçici olarak süren işler</div></div></div>
+
+  <div class="bolum"><h3><span class="harf">A</span>Yapı: am / is / are + fiil-ing</h3>
+    <table class="tablo">
+      <tr><th>( + )</th><th>( – )</th><th>( ? )</th></tr>
+      <tr><td>I'm reading.</td><td>I'm not reading.</td><td>Am I reading?</td></tr>
+      <tr><td>She's cooking.</td><td>She isn't cooking.</td><td>Is she cooking?</td></tr>
+      <tr><td>They're playing.</td><td>They aren't playing.</td><td>Are they playing?</td></tr>
+    </table>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">B</span>Ne zaman kullanılır?</h3>
+    <p><b>1. Konuşma anında olan işler:</b></p>
+    <div class="ornek">Turn off the TV, please. I'm studying. <i>Lütfen televizyonu kapat, ders çalışıyorum.</i></div>
+    <p><b>2. Bu günlerde süren, geçici durumlar</b> (tam şu anda olmasa da):</p>
+    <div class="ornek">My cousin is staying with us this month. <i>Kuzenim bu ay bizde kalıyor.</i></div>
+    <p>Sık kullanılan zaman ifadeleri: <b>now, right now, at the moment, today, this week, Look!, Listen!</b></p>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">C</span>-ing yazım kuralları</h3>
+    <table class="tablo">
+      <tr><th style="width:70mm">Kural</th><th>Örnekler</th></tr>
+      <tr><td>Çoğu fiil: <b>+ing</b></td><td>eat → eating · play → playing · study → studying</td></tr>
+      <tr><td>Sessiz <b>-e</b> ile bitenler: e düşer</td><td>make → making · write → writing · dance → dancing</td></tr>
+      <tr><td>Tek heceli, ünsüz-ünlü-ünsüz: son harf çiftlenir</td><td>run → running · sit → sitting · swim → swimming</td></tr>
+      <tr><td><b>-ie</b> ile bitenler: ie → y</td><td>lie → lying · die → dying · tie → tying</td></tr>
+    </table>
+  </div>
+
+  <div class="dikkat"><b class="bas">Dikkat! Türkçedeki “-iyor” her zaman Continuous değildir</b>
+    Bazı fiiller bir <b>eylem</b> değil, bir <b>durum</b> bildirir. Bunlar genellikle -ing almaz: <b>know, like, love, want, need, understand, believe, remember</b>.<br>
+    <span class="yanlis">I'm knowing the answer.</span> &nbsp;→&nbsp; <span class="dogru">I know the answer.</span> (Cevabı biliyorum.)<br>
+    <span class="yanlis">She is wanting a coffee.</span> &nbsp;→&nbsp; <span class="dogru">She wants a coffee.</span> (Kahve istiyor.)<br>
+    Alışkanlıklar için de Present Simple kullanılır: <span class="yanlis">I'm going to work by bus every day.</span> → <span class="dogru">I go to work by bus every day.</span>
+  </div>
+</section>
+
+<section class="sayfa">
+  <div class="alistirma-bas">Ünite 3 · Alıştırmalar</div>
+
+  <div class="alistirma"><div class="yonerge"><span>3.1</span>Fiillerin -ing biçimini yaz.</div>
+    <div class="izgara4">
+      <div class="orn">write → <u>writing</u></div>
+      <div>swim → <span class="bos" style="min-width:20mm"></span></div>
+      <div>sit → <span class="bos" style="min-width:20mm"></span></div>
+      <div>make → <span class="bos" style="min-width:20mm"></span></div>
+      <div>study → <span class="bos" style="min-width:20mm"></span></div>
+      <div>die → <span class="bos" style="min-width:20mm"></span></div>
+      <div>dance → <span class="bos" style="min-width:20mm"></span></div>
+      <div>cook → <span class="bos" style="min-width:20mm"></span></div>
+    </div>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>3.2</span>Parantezdeki fiili Present Continuous ile yaz.</div>
+    <ol>
+      <li class="orn">Shh! The baby <u>is sleeping</u> (sleep).</li>
+      <li>Look! It <span class="bos"></span> (snow).</li>
+      <li>I <span class="bos"></span> (wait) for the bus at the moment.</li>
+      <li>My parents <span class="bos"></span> (travel) in Italy this week.</li>
+      <li>Why <span class="bos"></span> you <span class="bos"></span> (laugh)?</li>
+      <li>We <span class="bos"></span> (not / watch) TV. You can turn it off.</li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>3.3</span>Parantezdeki kelimelerle soru yaz.</div>
+    <ol>
+      <li class="orn">(what / you / read?) → <u>What are you reading?</u></li>
+      <li>(Ali / work / today?) → <span class="bos uzun"></span></li>
+      <li>(where / they / go?) → <span class="bos uzun"></span></li>
+      <li>(it / rain / outside?) → <span class="bos uzun"></span></li>
+      <li>(why / you / wear / a coat?) → <span class="bos uzun"></span></li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>3.4</span>Present Simple mı, Present Continuous mı? Doğru olanı seç. (Ünite 2 ve 3)</div>
+    <ol>
+      <li class="orn">Listen! Someone <span class="secim">sings / <u>is singing</u></span> in the garden.</li>
+      <li>I <span class="secim">understand / am understanding</span> the question now.</li>
+      <li>Ece <span class="secim">plays / is playing</span> tennis every Saturday.</li>
+      <li>Be quiet! I <span class="secim">talk / am talking</span> on the phone.</li>
+      <li>She <span class="secim">wants / is wanting</span> a new bike.</li>
+      <li>Water <span class="secim">boils / is boiling</span> at 100 degrees.</li>
+      <li>Can you help me? I <span class="secim">look / am looking</span> for my glasses.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= ÜNİTE 4 ======================= -->
+<section class="sayfa">
+  <div class="unite-bas"><div class="unite-no">4</div><div><h2>a / an ve çoğul isimler</h2>
+    <div class="hedef">Bu ünitede: tekil isimlerin önünde a/an, çoğul yapma, sayılamayan isimler</div></div></div>
+
+  <div class="bolum"><h3><span class="harf">A</span>a mı, an mı? Belirleyici olan harf değil, <b>ses</b>tir</h3>
+    <table class="tablo">
+      <tr><th style="width:50%">a + ünsüz <b>sesi</b></th><th>an + ünlü <b>sesi</b></th></tr>
+      <tr><td>a book · a car · a big apple</td><td>an apple · an egg · an old car</td></tr>
+      <tr><td>a <b>u</b>niversity (/ju:/) · a <b>u</b>niform · a <b>E</b>uropean city</td><td>an <b>h</b>our (h okunmaz) · an <b>h</b>onest person</td></tr>
+    </table>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">B</span>Meslek ve tanımlarda a/an şarttır</h3>
+    <p>Türkçede “Ablam mühendis.” deriz. İngilizcede tekil bir isimden önce <b>a/an</b> gerekir:</p>
+    <div class="ornek">My sister is <b>an</b> engineer. &nbsp;·&nbsp; It's <b>a</b> nice day.</div>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">C</span>Çoğul yapma</h3>
+    <table class="tablo">
+      <tr><th style="width:62mm">Kural</th><th>Örnekler</th></tr>
+      <tr><td>Çoğu isim: <b>+s</b></td><td>book → books · day → days · key → keys</td></tr>
+      <tr><td>-s, -sh, -ch, -x: <b>+es</b></td><td>bus → buses · dish → dishes · watch → watches · box → boxes</td></tr>
+      <tr><td>ünsüz + y: <b>y → ies</b></td><td>city → cities · baby → babies</td></tr>
+      <tr><td>-f / -fe: <b>→ ves</b> (çoğu)</td><td>knife → knives · leaf → leaves · wife → wives</td></tr>
+      <tr><td>Düzensiz</td><td>man → men · woman → women · child → children · person → people · foot → feet · tooth → teeth · mouse → mice</td></tr>
+      <tr><td>Tekil ve çoğulu aynı</td><td>sheep → sheep · fish → fish</td></tr>
+    </table>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">D</span>Sayılamayan isimler</h3>
+    <p>Bazı isimler sayılamaz. Bunlar <b>a/an</b> ve <b>-s</b> almaz: <b>water, milk, money, bread, information, advice, furniture, homework, luggage</b>.</p>
+    <div class="ornek">I need <b>some</b> advice. &nbsp;·&nbsp; Can I have <b>a glass of</b> water? &nbsp;·&nbsp; This is <b>a piece of</b> good news.</div>
+  </div>
+
+  <div class="dikkat"><b class="bas">Dikkat! Sık yapılan hatalar</b>
+    <span class="yanlis">He is teacher.</span> &nbsp;→&nbsp; <span class="dogru">He is <b>a</b> teacher.</span><br>
+    <span class="yanlis">two informations / some advices</span> &nbsp;→&nbsp; <span class="dogru">some information / some advice</span><br>
+    <span class="yanlis">three childs, many peoples</span> &nbsp;→&nbsp; <span class="dogru">three children, many people</span>
+  </div>
+</section>
+
+<section class="sayfa">
+  <div class="alistirma-bas">Ünite 4 · Alıştırmalar</div>
+
+  <div class="alistirma"><div class="yonerge"><span>4.1</span>a veya an yaz.</div>
+    <div class="izgara4">
+      <div class="orn"><u>an</u> apple</div>
+      <div><span class="bos" style="min-width:10mm"></span> hour</div>
+      <div><span class="bos" style="min-width:10mm"></span> book</div>
+      <div><span class="bos" style="min-width:10mm"></span> university</div>
+      <div><span class="bos" style="min-width:10mm"></span> egg</div>
+      <div><span class="bos" style="min-width:10mm"></span> uniform</div>
+      <div><span class="bos" style="min-width:10mm"></span> old car</div>
+      <div><span class="bos" style="min-width:10mm"></span> honest answer</div>
+      <div><span class="bos" style="min-width:10mm"></span> house</div>
+      <div><span class="bos" style="min-width:10mm"></span> elephant</div>
+    </div>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>4.2</span>Çoğul biçimi yaz.</div>
+    <div class="izgara4">
+      <div class="orn">bus → <u>buses</u></div>
+      <div>baby → <span class="bos" style="min-width:20mm"></span></div>
+      <div>knife → <span class="bos" style="min-width:20mm"></span></div>
+      <div>child → <span class="bos" style="min-width:20mm"></span></div>
+      <div>key → <span class="bos" style="min-width:20mm"></span></div>
+      <div>woman → <span class="bos" style="min-width:20mm"></span></div>
+      <div>box → <span class="bos" style="min-width:20mm"></span></div>
+      <div>tooth → <span class="bos" style="min-width:20mm"></span></div>
+      <div>city → <span class="bos" style="min-width:20mm"></span></div>
+      <div>person → <span class="bos" style="min-width:20mm"></span></div>
+    </div>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>4.3</span>Gerekiyorsa a / an yaz. Gerekmiyorsa – işareti koy.</div>
+    <ol>
+      <li class="orn">My uncle is <u>a</u> taxi driver.</li>
+      <li>My aunt is <span class="bos" style="min-width:12mm"></span> engineer.</li>
+      <li>I need <span class="bos" style="min-width:12mm"></span> information about the trip.</li>
+      <li>Do you have <span class="bos" style="min-width:12mm"></span> umbrella?</li>
+      <li>He drinks <span class="bos" style="min-width:12mm"></span> milk every day.</li>
+      <li>She's <span class="bos" style="min-width:12mm"></span> very good singer.</li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>4.4</span>Her cümlede bir hata var. Cümleyi doğru yaz.</div>
+    <ol>
+      <li class="orn">I bought two breads. → <u>I bought two loaves of bread.</u></li>
+      <li>I have three childs. → <span class="bos uzun"></span></li>
+      <li>My brother is teacher. → <span class="bos uzun"></span></li>
+      <li>Can you give me some advices? → <span class="bos uzun"></span></li>
+      <li>There are two mouses in the kitchen. → <span class="bos uzun"></span></li>
+      <li>These shoes hurt my foots. → <span class="bos uzun"></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= ÜNİTE 5 ======================= -->
+<section class="sayfa">
+  <div class="unite-bas"><div class="unite-no">5</div><div><h2>Past Simple: was / were, worked / went</h2>
+    <div class="hedef">Bu ünitede: geçmişte olup bitmiş olaylar</div></div></div>
+
+  <div class="iki-sutun">
+    <div class="bolum"><h3><span class="harf">A</span>was / were</h3>
+      <p><b>am/is/are</b>'nin geçmiş biçimidir.</p>
+      <table class="tablo">
+        <tr><td>I / he / she / it</td><td><b>was</b> · wasn't</td></tr>
+        <tr><td>we / you / they</td><td><b>were</b> · weren't</td></tr>
+      </table>
+      <div class="ornek">I was ill yesterday. <i>Dün hastaydım.</i><br>
+        Were you at home? — No, I wasn't.</div>
+    </div>
+    <div class="bolum"><h3><span class="harf">B</span>Düzenli fiiller: +ed</h3>
+      <table class="tablo">
+        <tr><td>Çoğu fiil</td><td>work → worked</td></tr>
+        <tr><td>-e ile bitenler: +d</td><td>live → lived</td></tr>
+        <tr><td>ünsüz + y: → ied</td><td>study → studied</td></tr>
+        <tr><td>ünlü + y: +ed</td><td>play → played</td></tr>
+        <tr><td>Kısa fiil, ünsüz-ünlü-ünsüz: çiftleme</td><td>stop → stopped</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">C</span>Düzensiz fiiller: ezberlenmesi gereken ilk 12 fiil</h3>
+    <table class="tablo">
+      <tr><td>go → <b>went</b></td><td>see → <b>saw</b></td><td>have → <b>had</b></td><td>buy → <b>bought</b></td></tr>
+      <tr><td>come → <b>came</b></td><td>eat → <b>ate</b></td><td>take → <b>took</b></td><td>make → <b>made</b></td></tr>
+      <tr><td>get → <b>got</b></td><td>write → <b>wrote</b></td><td>give → <b>gave</b></td><td>sleep → <b>slept</b></td></tr>
+    </table>
+  </div>
+
+  <div class="bolum"><h3><span class="harf">D</span>Olumsuz ve soru: did / didn't + yalın fiil</h3>
+    <p>Geçmiş zaman bilgisini <b>did</b> taşır, bu yüzden ana fiil yalın kalır. Bu kural düzenli ve düzensiz fiillerin hepsi için geçerlidir.</p>
+    <div class="ornek">We didn't see the film. &nbsp;·&nbsp; Did you call your mother? — Yes, I did.<br>
+      Where did you go on holiday? &nbsp;·&nbsp; What did she buy?</div>
+    <p>Sık kullanılan zaman ifadeleri: <b>yesterday, last night, last week, two days ago, in 2020, when I was a child</b></p>
+  </div>
+
+  <div class="dikkat"><b class="bas">Dikkat! Sık yapılan hatalar</b>
+    <span class="yanlis">I didn't went.</span> &nbsp;→&nbsp; <span class="dogru">I didn't <b>go</b>.</span><br>
+    <span class="yanlis">Did you saw it?</span> &nbsp;→&nbsp; <span class="dogru">Did you <b>see</b> it?</span><br>
+    <span class="yanlis">I was go to the market.</span> &nbsp;→&nbsp; <span class="dogru">I <b>went</b> to the market.</span> (<i>was</i> ile fiil birleştirilmez.)
+  </div>
+</section>
+
+<section class="sayfa">
+  <div class="alistirma-bas">Ünite 5 · Alıştırmalar</div>
+
+  <div class="alistirma"><div class="yonerge"><span>5.1</span>was, were, wasn't veya weren't ile tamamla.</div>
+    <ol>
+      <li class="orn">It <u>was</u> a beautiful day yesterday.</li>
+      <li>I <span class="bos"></span> at home last night.</li>
+      <li>Where <span class="bos"></span> you yesterday afternoon?</li>
+      <li>The weather <span class="bos"></span> terrible last weekend.</li>
+      <li>My friends <span class="bos"></span> at the party.</li>
+      <li>The film <span class="bos"></span> very good, so we left early. (olumsuz)</li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>5.2</span>Fiillerin geçmiş biçimini yaz.</div>
+    <div class="izgara4">
+      <div class="orn">walk → <u>walked</u></div>
+      <div>stop → <span class="bos" style="min-width:20mm"></span></div>
+      <div>try → <span class="bos" style="min-width:20mm"></span></div>
+      <div>go → <span class="bos" style="min-width:20mm"></span></div>
+      <div>see → <span class="bos" style="min-width:20mm"></span></div>
+      <div>buy → <span class="bos" style="min-width:20mm"></span></div>
+      <div>play → <span class="bos" style="min-width:20mm"></span></div>
+      <div>eat → <span class="bos" style="min-width:20mm"></span></div>
+    </div>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>5.3</span>Parantezdeki fiili Past Simple ile yaz.</div>
+    <ol>
+      <li class="orn">We <u>visited</u> (visit) our grandparents last Sunday.</li>
+      <li>Mert <span class="bos"></span> (buy) a new jacket yesterday.</li>
+      <li>I <span class="bos"></span> (not / sleep) well last night.</li>
+      <li>The train <span class="bos"></span> (arrive) ten minutes late.</li>
+      <li><span class="bos" style="min-width:14mm"></span> you <span class="bos"></span> (see) the match on Saturday?</li>
+      <li>She <span class="bos"></span> (write) three emails this morning.</li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>5.4</span>Her cümlede bir hata var. Cümleyi doğru yaz.</div>
+    <ol>
+      <li class="orn">He goed home early. → <u>He went home early.</u></li>
+      <li>I didn't went to school yesterday. → <span class="bos uzun"></span></li>
+      <li>Did you saw my message? → <span class="bos uzun"></span></li>
+      <li>They was very tired. → <span class="bos uzun"></span></li>
+      <li>She studyed all night. → <span class="bos uzun"></span></li>
+    </ol>
+  </div>
+
+  <div class="alistirma"><div class="yonerge"><span>5.5</span>Kendin yaz: Dün yaptığın 3 şeyi ve yapmadığın 2 şeyi yaz.</div>
+    <p class="orn" style="margin:0 0 2mm">Örnek: <u>Yesterday I had breakfast with my family.</u> … <u>I didn't watch TV.</u></p>
+    <ol>
+      <li><span class="bos cok"></span></li>
+      <li><span class="bos cok"></span></li>
+      <li><span class="bos cok"></span></li>
+      <li><span class="bos cok"></span></li>
+      <li><span class="bos cok"></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= CEVAP ANAHTARI ======================= -->
+<section class="sayfa cevap">
+  <h2>Cevap anahtarı</h2>
+  <div class="sutunlar">
+    <div class="blok"><h3>Ünite 1</h3>
+      <p><b>1.1</b> 2 she's · 3 they're · 4 it isn't / it's not · 5 we aren't / we're not · 6 he isn't / he's not</p>
+      <p><b>1.2</b> 2 are · 3 am · 4 is · 5 are · 6 is</p>
+      <p><b>1.3</b> 2 The shop isn't open. · 3 We aren't late. / We're not late. · 4 You aren't right. / You're not right. · 5 My keys aren't in my bag.</p>
+      <p><b>1.4</b> 2 Is your sister a teacher? — No, she isn't. · 3 Is the museum open today? — Yes, it is. · 4 Are they from İzmir? — No, they aren't. · 5 Am I late? — No, you aren't.</p>
+      <p><b>1.5</b> 2 She is very happy today. · 3 Yes, I am. · 4 My parents are at home. · 5 I agree with you.</p>
+    </div>
+    <div class="blok"><h3>Ünite 2</h3>
+      <p><b>2.1</b> watches · tries · goes · plays · fixes · has · washes</p>
+      <p><b>2.2</b> 2 sleep · 3 teaches · 4 closes · 5 live · 6 watches</p>
+      <p><b>2.3</b> 2 Kerem doesn't play the guitar. · 3 They don't speak German. · 4 The bus doesn't stop here. · 5 My phone doesn't work.</p>
+      <p><b>2.4</b> 2 Does your brother work in a bank? · 3 What time does the film start? · 4 Where do your friends live? · 5 How often does Ayşe go swimming?</p>
+      <p><b>2.5</b> 2 She is never late. · 3 We sometimes go to the cinema. · 4 Tom is usually tired after work. · 5 They often eat fish.</p>
+    </div>
+    <div class="blok"><h3>Ünite 3</h3>
+      <p><b>3.1</b> swimming · sitting · making · studying · dying · dancing · cooking</p>
+      <p><b>3.2</b> 2 is snowing · 3 am waiting · 4 are travelling (İng.) / are traveling (Am.) · 5 are … laughing · 6 aren't watching / 're not watching</p>
+      <p><b>3.3</b> 2 Is Ali working today? · 3 Where are they going? · 4 Is it raining outside? · 5 Why are you wearing a coat?</p>
+      <p><b>3.4</b> 2 understand · 3 plays · 4 am talking · 5 wants · 6 boils · 7 am looking</p>
+    </div>
+    <div class="blok"><h3>Ünite 4</h3>
+      <p><b>4.1</b> an hour · a book · a university · an egg · a uniform · an old car · an honest answer · a house · an elephant</p>
+      <p><b>4.2</b> babies · knives · children · keys · women · boxes · teeth · cities · people</p>
+      <p><b>4.3</b> 2 an · 3 – · 4 an · 5 – · 6 a</p>
+      <p><b>4.4</b> 2 I have three children. · 3 My brother is a teacher. · 4 Can you give me some advice? · 5 There are two mice in the kitchen. · 6 These shoes hurt my feet.</p>
+    </div>
+    <div class="blok"><h3>Ünite 5</h3>
+      <p><b>5.1</b> 2 was · 3 were · 4 was · 5 were · 6 wasn't</p>
+      <p><b>5.2</b> stopped · tried · went · saw · bought · played · ate</p>
+      <p><b>5.3</b> 2 bought · 3 didn't sleep · 4 arrived · 5 Did … see · 6 wrote</p>
+      <p><b>5.4</b> 2 I didn't go to school yesterday. · 3 Did you see my message? · 4 They were very tired. · 5 She studied all night.</p>
+      <p><b>5.5</b> Örnek cevaplar: I went to the market. · I cleaned my room. · I called my friend. · I didn't go to the gym. · I didn't drink coffee.</p>
+    </div>
+  </div>
+  <div class="altbilgi">İngilizce Gramer Atölyesi · Temel Seviye · Örnek Bölüm</div>
+</section>
+
+</body>
+</html>
